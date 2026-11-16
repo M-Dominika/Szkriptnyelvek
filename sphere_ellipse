@@ -1,0 +1,60 @@
+import math
+
+
+class Sphere:
+    def felszin(self, r):
+        self.f = 4 * math.pi * r**2
+        return self.f
+
+    def __le__(self, masik):
+        return self.f < masik.f or self.f == masik.f
+    
+    def __lt__(self, masik):
+        return self.f < masik.f
+
+    def __ge__(self, masik):
+        return self.f > masik.f or self.f == masik.f
+
+    def __gt__(self, masik):
+        return self.f > masik.f
+
+
+class Ellipse:
+    def terulet(self, a, b):
+        self.t = a * b * math.pi
+        return self.t
+
+    def __le__(self, masik):
+        return self.t < masik.t or self.t == masik.t
+
+    def __lt__(self, masik):
+        return self.t < masik.t
+
+    def __ge__(self, masik):
+        return self.t > masik.t or self.t == masik.t
+
+    def __gt__(self, masik):
+        return self.t > masik.t
+
+
+def main():
+    s = Sphere()
+    s.felszin(4)
+    z = Sphere()
+    z.felszin(5)
+    print(s < z)
+    print(s <= z)
+    print(s > z)
+    print(s >= z)
+    s = Ellipse()
+    s.terulet(4, 6)
+    z = Ellipse()
+    z.terulet(5,1)
+    print(s < z)
+    print(s <= z)
+    print(s > z)
+    print(s >= z)
+
+
+if __name__ == '__main__':
+    main()
